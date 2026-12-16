@@ -20,7 +20,8 @@
             "AntiPatterns\\Communication\\": "src/07-communication/",
             "AntiPatterns\\Naming\\": "src/08-naming/",
             "AntiPatterns\\Maintainability\\": "src/09-maintainability/",
-            "AntiPatterns\\Integrations\\": "src/10-integrations/"
+            "AntiPatterns\\Integrations\\": "src/10-integrations/",
+            "AntiPatterns\\Concurrency\\": "src/11-concurrency/"
         }
     },
     "autoload-dev": {
@@ -34,7 +35,8 @@
             "Tests\\Communication\\": "tests/07-communication/",
             "Tests\\Naming\\": "tests/08-naming/",
             "Tests\\Maintainability\\": "tests/09-maintainability/",
-            "Tests\\Integrations\\": "tests/10-integrations/"
+            "Tests\\Integrations\\": "tests/10-integrations/",
+            "Tests\\Concurrency\\": "tests/11-concurrency/"
         }
     }
 }

@@ -223,3 +223,4 @@ composer dump-autoload
 | 8. Naming | `Naming/` | 31, 66-77 | En curso (74) |
 | 9. Maintainability | `Maintainability/` | 30, 32-34 | En curso (34) |
 | 10. Integrations | `Integrations/` | 78-81 | En curso (78) |
+| 11. Concurrency | `Concurrency/` | 82-85 | En curso (82) |

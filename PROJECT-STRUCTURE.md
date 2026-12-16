@@ -164,6 +164,7 @@ anti-patterns-repo/
 | **8. Naming** | `08-naming/` | 31, 66-77 |
 | **9. Maintainability** | `09-maintainability/` | 30, 32, 33, 34 |
 | **10. Integrations** | `10-integrations/` | 78, 79, 80, 81 |
+| **11. Concurrency** | `11-concurrency/` | 82, 83, 84, 85 |
 
 ---
 
