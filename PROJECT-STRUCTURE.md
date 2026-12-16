@@ -171,6 +171,7 @@ anti-patterns-repo/
 | **15. Deployment** | `15-deployment/` | 93, 94, 95 |
 | **16. Testing** | `16-testing/` | 96, 97, 98 |
 | **17. Domain** | `17-domain/` | 99, 100 |
+| **18. Team** | `18-team/` | 101, 102, 103, 104, 105, 106 |
 
 ---
 

@@ -230,3 +230,4 @@ composer dump-autoload
 | 15. Deployment | `Deployment/` | 93-95 | En curso (95) |
 | 16. Testing | `Testing/` | 96-98 | En curso (97) |
 | 17. Domain | `Domain/` | 99-100 | En curso (99) |
+| 18. Team | `Team/` | 101-106 | En curso (101) |
