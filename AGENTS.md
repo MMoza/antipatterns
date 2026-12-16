@@ -218,7 +218,7 @@ composer dump-autoload
 | 3. Data Modeling | `DataModeling/` | 17-23 | En curso (17) |
 | 4. Security | `Security/` | 24-26 | En curso (24) |
 | 5. Error Handling | `ErrorHandling/` | 27-29 | En curso (27) |
-| 6. Database Design | `DatabaseDesign/` | 39-65 | Pendiente |
+| 6. Database Design | `DatabaseDesign/` | 39-65 | En curso (45) |
 | 7. Communication | `Communication/` | 35-38 | En curso (35) |
 | 8. Naming | `Naming/` | 31, 66-77 | Pendiente |
 | 9. Maintainability | `Maintainability/` | 30, 32-34 | En curso (34) |
