@@ -217,7 +217,7 @@ composer dump-autoload
 | 2. State & Coupling | `StateAndCoupling/` | 9-16 | Pendiente |
 | 3. Data Modeling | `DataModeling/` | 17-23 | En curso (17) |
 | 4. Security | `Security/` | 24-26 | En curso (24) |
-| 5. Error Handling | `ErrorHandling/` | 27-29 | Pendiente |
+| 5. Error Handling | `ErrorHandling/` | 27-29 | En curso (27) |
 | 6. Database Design | `DatabaseDesign/` | 39-65 | Pendiente |
 | 7. Communication | `Communication/` | 35-38 | Pendiente |
 | 8. Naming | `Naming/` | 31, 66-77 | Pendiente |
