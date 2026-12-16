@@ -26,6 +26,7 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
             'Tests\\HomemadeFramework\\' => 24,
             'Tests\\Deployment\\' => 17,
             'Tests\\Testing\\' => 14,
+            'Tests\\Domain\\' => 13,
             'Tests\\ErrorHandling\\' => 20,
             'Tests\\DatabaseDesign\\' => 21,
             'Tests\\DataModeling\\' => 19,
@@ -53,6 +54,7 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
             'AntiPatterns\\HomemadeFramework\\' => 31,
             'AntiPatterns\\Deployment\\' => 24,
             'AntiPatterns\\Testing\\' => 21,
+            'AntiPatterns\\Domain\\' => 20,
             'AntiPatterns\\ErrorHandling\\' => 27,
             'AntiPatterns\\DatabaseDesign\\' => 28,
             'AntiPatterns\\DataModeling\\' => 26,
@@ -109,6 +111,10 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
         'Tests\\Testing\\' => 
         array (
             0 => __DIR__ . '/../..' . '/tests/16-testing',
+        ),
+        'Tests\\Domain\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/17-domain',
         ),
         'Tests\\ErrorHandling\\' => 
         array (
@@ -181,6 +187,10 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
         'AntiPatterns\\Testing\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src/16-testing',
+        ),
+        'AntiPatterns\\Domain\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/17-domain',
         ),
         'AntiPatterns\\ErrorHandling\\' => 
         array (

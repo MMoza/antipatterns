@@ -170,6 +170,7 @@ anti-patterns-repo/
 | **14. Homemade Framework** | `14-homemade-framework/` | 91, 92 |
 | **15. Deployment** | `15-deployment/` | 93, 94, 95 |
 | **16. Testing** | `16-testing/` | 96, 97, 98 |
+| **17. Domain** | `17-domain/` | 99, 100 |
 
 ---
 
