@@ -168,6 +168,7 @@ anti-patterns-repo/
 | **12. Performance** | `12-performance/` | 85, 86, 87 |
 | **13. Observability** | `13-observability/` | 88, 89, 90 |
 | **14. Homemade Framework** | `14-homemade-framework/` | 91, 92 |
+| **15. Deployment** | `15-deployment/` | 93, 94, 95 |
 
 ---
 
