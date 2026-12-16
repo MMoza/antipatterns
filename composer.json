@@ -18,7 +18,8 @@
             "AntiPatterns\\ErrorHandling\\": "src/05-error-handling/",
             "AntiPatterns\\DatabaseDesign\\": "src/06-database-design/",
             "AntiPatterns\\Communication\\": "src/07-communication/",
-            "AntiPatterns\\Naming\\": "src/08-naming/"
+            "AntiPatterns\\Naming\\": "src/08-naming/",
+            "AntiPatterns\\Maintainability\\": "src/09-maintainability/"
         }
     },
     "autoload-dev": {
@@ -30,7 +31,8 @@
             "Tests\\ErrorHandling\\": "tests/05-error-handling/",
             "Tests\\DatabaseDesign\\": "tests/06-database-design/",
             "Tests\\Communication\\": "tests/07-communication/",
-            "Tests\\Naming\\": "tests/08-naming/"
+            "Tests\\Naming\\": "tests/08-naming/",
+            "Tests\\Maintainability\\": "tests/09-maintainability/"
         }
     }
 }

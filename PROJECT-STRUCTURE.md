@@ -162,6 +162,7 @@ anti-patterns-repo/
 | **6. Database Design** | `06-database-design/` | 39-65 |
 | **7. Communication** | `07-communication/` | 35, 36, 37, 38 |
 | **8. Naming** | `08-naming/` | 31, 66-77 |
+| **9. Maintainability** | `09-maintainability/` | 30, 32, 33, 34 |
 
 ---
 

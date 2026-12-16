@@ -221,3 +221,4 @@ composer dump-autoload
 | 6. Database Design | `DatabaseDesign/` | 39-65 | Pendiente |
 | 7. Communication | `Communication/` | 35-38 | Pendiente |
 | 8. Naming | `Naming/` | 31, 66-77 | Pendiente |
+| 9. Maintainability | `Maintainability/` | 30, 32-34 | En curso (34) |
