@@ -215,7 +215,7 @@ composer dump-autoload
 |---|---|---|---|
 | 1. God Class | `StructureAndArchitecture/` | 1, 2, 3, 4, 5 | Implementado |
 | 2. State & Coupling | `StateAndCoupling/` | 9-16 | Pendiente |
-| 3. Data Modeling | `DataModeling/` | 17-23 | Pendiente |
+| 3. Data Modeling | `DataModeling/` | 17-23 | En curso (17) |
 | 4. Security | `Security/` | 24-26 | Pendiente |
 | 5. Error Handling | `ErrorHandling/` | 27-29 | Pendiente |
 | 6. Database Design | `DatabaseDesign/` | 39-65 | Pendiente |
