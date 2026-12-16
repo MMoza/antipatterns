@@ -163,6 +163,7 @@ anti-patterns-repo/
 | **7. Communication** | `07-communication/` | 35, 36, 37, 38 |
 | **8. Naming** | `08-naming/` | 31, 66-77 |
 | **9. Maintainability** | `09-maintainability/` | 30, 32, 33, 34 |
+| **10. Integrations** | `10-integrations/` | 78, 79, 80, 81 |
 
 ---
 

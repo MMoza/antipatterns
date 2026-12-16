@@ -19,6 +19,7 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
             'Tests\\Security\\' => 15,
             'Tests\\Naming\\' => 13,
             'Tests\\Maintainability\\' => 22,
+            'Tests\\Integrations\\' => 19,
             'Tests\\ErrorHandling\\' => 20,
             'Tests\\DatabaseDesign\\' => 21,
             'Tests\\DataModeling\\' => 19,
@@ -39,6 +40,7 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
             'AntiPatterns\\Security\\' => 22,
             'AntiPatterns\\Naming\\' => 20,
             'AntiPatterns\\Maintainability\\' => 29,
+            'AntiPatterns\\Integrations\\' => 26,
             'AntiPatterns\\ErrorHandling\\' => 27,
             'AntiPatterns\\DatabaseDesign\\' => 28,
             'AntiPatterns\\DataModeling\\' => 26,
@@ -67,6 +69,10 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
         'Tests\\Maintainability\\' => 
         array (
             0 => __DIR__ . '/../..' . '/tests/09-maintainability',
+        ),
+        'Tests\\Integrations\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/10-integrations',
         ),
         'Tests\\ErrorHandling\\' => 
         array (
@@ -111,6 +117,10 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
         'AntiPatterns\\Maintainability\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src/09-maintainability',
+        ),
+        'AntiPatterns\\Integrations\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/10-integrations',
         ),
         'AntiPatterns\\ErrorHandling\\' => 
         array (
