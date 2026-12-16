@@ -22,6 +22,7 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
             'Tests\\Integrations\\' => 19,
             'Tests\\Concurrency\\' => 18,
             'Tests\\Performance\\' => 18,
+            'Tests\\Observability\\' => 20,
             'Tests\\ErrorHandling\\' => 20,
             'Tests\\DatabaseDesign\\' => 21,
             'Tests\\DataModeling\\' => 19,
@@ -45,6 +46,7 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
             'AntiPatterns\\Integrations\\' => 26,
             'AntiPatterns\\Concurrency\\' => 25,
             'AntiPatterns\\Performance\\' => 25,
+            'AntiPatterns\\Observability\\' => 27,
             'AntiPatterns\\ErrorHandling\\' => 27,
             'AntiPatterns\\DatabaseDesign\\' => 28,
             'AntiPatterns\\DataModeling\\' => 26,
@@ -85,6 +87,10 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
         'Tests\\Performance\\' => 
         array (
             0 => __DIR__ . '/../..' . '/tests/12-performance',
+        ),
+        'Tests\\Observability\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/13-observability',
         ),
         'Tests\\ErrorHandling\\' => 
         array (
@@ -141,6 +147,10 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
         'AntiPatterns\\Performance\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src/12-performance',
+        ),
+        'AntiPatterns\\Observability\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/13-observability',
         ),
         'AntiPatterns\\ErrorHandling\\' => 
         array (
