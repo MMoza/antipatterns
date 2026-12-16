@@ -9,7 +9,7 @@ Una web atiende varias peticiones a la vez. Entre mirar un dato y usarlo pasa un
 | # | Antipatron | Como se manifiesta | Severidad | Estado |
 |---|---|---|---|---|
 | 82 | **Check-Then-Act Race Condition** | `if ($stock >= 1)` y un `UPDATE` mas tarde | 🔴 Critico | Implementado |
-| 83-85 | Resto del grupo | Ver [ANTIPATRONES.md](../../ANTIPATRONES.md) | | Pendiente |
+| 83-84 | Resto del grupo | Ver [ANTIPATRONES.md](../../ANTIPATRONES.md) | | Pendiente |
 
 ## 82. Check-Then-Act Race Condition
 

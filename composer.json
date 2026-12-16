@@ -21,7 +21,8 @@
             "AntiPatterns\\Naming\\": "src/08-naming/",
             "AntiPatterns\\Maintainability\\": "src/09-maintainability/",
             "AntiPatterns\\Integrations\\": "src/10-integrations/",
-            "AntiPatterns\\Concurrency\\": "src/11-concurrency/"
+            "AntiPatterns\\Concurrency\\": "src/11-concurrency/",
+            "AntiPatterns\\Performance\\": "src/12-performance/"
         }
     },
     "autoload-dev": {
@@ -36,7 +37,8 @@
             "Tests\\Naming\\": "tests/08-naming/",
             "Tests\\Maintainability\\": "tests/09-maintainability/",
             "Tests\\Integrations\\": "tests/10-integrations/",
-            "Tests\\Concurrency\\": "tests/11-concurrency/"
+            "Tests\\Concurrency\\": "tests/11-concurrency/",
+            "Tests\\Performance\\": "tests/12-performance/"
         }
     }
 }
