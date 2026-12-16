@@ -167,6 +167,7 @@ anti-patterns-repo/
 | **11. Concurrency** | `11-concurrency/` | 82, 83, 84 |
 | **12. Performance** | `12-performance/` | 85, 86, 87 |
 | **13. Observability** | `13-observability/` | 88, 89, 90 |
+| **14. Homemade Framework** | `14-homemade-framework/` | 91, 92 |
 
 ---
 

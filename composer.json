@@ -23,7 +23,8 @@
             "AntiPatterns\\Integrations\\": "src/10-integrations/",
             "AntiPatterns\\Concurrency\\": "src/11-concurrency/",
             "AntiPatterns\\Performance\\": "src/12-performance/",
-            "AntiPatterns\\Observability\\": "src/13-observability/"
+            "AntiPatterns\\Observability\\": "src/13-observability/",
+            "AntiPatterns\\HomemadeFramework\\": "src/14-homemade-framework/"
         }
     },
     "autoload-dev": {
@@ -40,7 +41,8 @@
             "Tests\\Integrations\\": "tests/10-integrations/",
             "Tests\\Concurrency\\": "tests/11-concurrency/",
             "Tests\\Performance\\": "tests/12-performance/",
-            "Tests\\Observability\\": "tests/13-observability/"
+            "Tests\\Observability\\": "tests/13-observability/",
+            "Tests\\HomemadeFramework\\": "tests/14-homemade-framework/"
         }
     }
 }
