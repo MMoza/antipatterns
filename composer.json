@@ -25,7 +25,8 @@
             "AntiPatterns\\Performance\\": "src/12-performance/",
             "AntiPatterns\\Observability\\": "src/13-observability/",
             "AntiPatterns\\HomemadeFramework\\": "src/14-homemade-framework/",
-            "AntiPatterns\\Deployment\\": "src/15-deployment/"
+            "AntiPatterns\\Deployment\\": "src/15-deployment/",
+            "AntiPatterns\\Testing\\": "src/16-testing/"
         }
     },
     "autoload-dev": {
@@ -44,7 +45,8 @@
             "Tests\\Performance\\": "tests/12-performance/",
             "Tests\\Observability\\": "tests/13-observability/",
             "Tests\\HomemadeFramework\\": "tests/14-homemade-framework/",
-            "Tests\\Deployment\\": "tests/15-deployment/"
+            "Tests\\Deployment\\": "tests/15-deployment/",
+            "Tests\\Testing\\": "tests/16-testing/"
         }
     }
 }
