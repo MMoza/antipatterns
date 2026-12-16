@@ -18,7 +18,17 @@
             "AntiPatterns\\ErrorHandling\\": "src/05-error-handling/",
             "AntiPatterns\\DatabaseDesign\\": "src/06-database-design/",
             "AntiPatterns\\Communication\\": "src/07-communication/",
-            "AntiPatterns\\Naming\\": "src/08-naming/"
+            "AntiPatterns\\Naming\\": "src/08-naming/",
+            "AntiPatterns\\Maintainability\\": "src/09-maintainability/",
+            "AntiPatterns\\Integrations\\": "src/10-integrations/",
+            "AntiPatterns\\Concurrency\\": "src/11-concurrency/",
+            "AntiPatterns\\Performance\\": "src/12-performance/",
+            "AntiPatterns\\Observability\\": "src/13-observability/",
+            "AntiPatterns\\HomemadeFramework\\": "src/14-homemade-framework/",
+            "AntiPatterns\\Deployment\\": "src/15-deployment/",
+            "AntiPatterns\\Testing\\": "src/16-testing/",
+            "AntiPatterns\\Domain\\": "src/17-domain/",
+            "AntiPatterns\\Team\\": "src/18-team/"
         }
     },
     "autoload-dev": {
@@ -30,7 +40,17 @@
             "Tests\\ErrorHandling\\": "tests/05-error-handling/",
             "Tests\\DatabaseDesign\\": "tests/06-database-design/",
             "Tests\\Communication\\": "tests/07-communication/",
-            "Tests\\Naming\\": "tests/08-naming/"
+            "Tests\\Naming\\": "tests/08-naming/",
+            "Tests\\Maintainability\\": "tests/09-maintainability/",
+            "Tests\\Integrations\\": "tests/10-integrations/",
+            "Tests\\Concurrency\\": "tests/11-concurrency/",
+            "Tests\\Performance\\": "tests/12-performance/",
+            "Tests\\Observability\\": "tests/13-observability/",
+            "Tests\\HomemadeFramework\\": "tests/14-homemade-framework/",
+            "Tests\\Deployment\\": "tests/15-deployment/",
+            "Tests\\Testing\\": "tests/16-testing/",
+            "Tests\\Domain\\": "tests/17-domain/",
+            "Tests\\Team\\": "tests/18-team/"
         }
     }
 }

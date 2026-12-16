@@ -215,9 +215,19 @@ composer dump-autoload
 |---|---|---|---|
 | 1. God Class | `StructureAndArchitecture/` | 1, 2, 3, 4, 5 | Implementado |
 | 2. State & Coupling | `StateAndCoupling/` | 9-16 | Pendiente |
-| 3. Data Modeling | `DataModeling/` | 17-23 | Pendiente |
-| 4. Security | `Security/` | 24-26 | Pendiente |
-| 5. Error Handling | `ErrorHandling/` | 27-29 | Pendiente |
-| 6. Database Design | `DatabaseDesign/` | 39-65 | Pendiente |
-| 7. Communication | `Communication/` | 35-38 | Pendiente |
-| 8. Naming | `Naming/` | 31, 66-77 | Pendiente |
+| 3. Data Modeling | `DataModeling/` | 17-23 | En curso (17) |
+| 4. Security | `Security/` | 24-26 | En curso (24) |
+| 5. Error Handling | `ErrorHandling/` | 27-29 | En curso (27) |
+| 6. Database Design | `DatabaseDesign/` | 39-65 | En curso (45) |
+| 7. Communication | `Communication/` | 35-38 | En curso (35) |
+| 8. Naming | `Naming/` | 31, 66-77 | En curso (74) |
+| 9. Maintainability | `Maintainability/` | 30, 32-34 | En curso (34) |
+| 10. Integrations | `Integrations/` | 78-81 | En curso (78) |
+| 11. Concurrency | `Concurrency/` | 82-84 | En curso (82) |
+| 12. Performance | `Performance/` | 85-87 | En curso (87) |
+| 13. Observability | `Observability/` | 88-90 | En curso (88) |
+| 14. Homemade Framework | `HomemadeFramework/` | 91-92 | En curso (91) |
+| 15. Deployment | `Deployment/` | 93-95 | En curso (95) |
+| 16. Testing | `Testing/` | 96-98 | En curso (97) |
+| 17. Domain | `Domain/` | 99-100 | En curso (99) |
+| 18. Team | `Team/` | 101-106 | En curso (101) |

@@ -18,6 +18,16 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
             'Tests\\StateAndCoupling\\' => 23,
             'Tests\\Security\\' => 15,
             'Tests\\Naming\\' => 13,
+            'Tests\\Maintainability\\' => 22,
+            'Tests\\Integrations\\' => 19,
+            'Tests\\Concurrency\\' => 18,
+            'Tests\\Performance\\' => 18,
+            'Tests\\Observability\\' => 20,
+            'Tests\\HomemadeFramework\\' => 24,
+            'Tests\\Deployment\\' => 17,
+            'Tests\\Testing\\' => 14,
+            'Tests\\Domain\\' => 13,
+            'Tests\\Team\\' => 11,
             'Tests\\ErrorHandling\\' => 20,
             'Tests\\DatabaseDesign\\' => 21,
             'Tests\\DataModeling\\' => 19,
@@ -37,6 +47,16 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
             'AntiPatterns\\StateAndCoupling\\' => 30,
             'AntiPatterns\\Security\\' => 22,
             'AntiPatterns\\Naming\\' => 20,
+            'AntiPatterns\\Maintainability\\' => 29,
+            'AntiPatterns\\Integrations\\' => 26,
+            'AntiPatterns\\Concurrency\\' => 25,
+            'AntiPatterns\\Performance\\' => 25,
+            'AntiPatterns\\Observability\\' => 27,
+            'AntiPatterns\\HomemadeFramework\\' => 31,
+            'AntiPatterns\\Deployment\\' => 24,
+            'AntiPatterns\\Testing\\' => 21,
+            'AntiPatterns\\Domain\\' => 20,
+            'AntiPatterns\\Team\\' => 18,
             'AntiPatterns\\ErrorHandling\\' => 27,
             'AntiPatterns\\DatabaseDesign\\' => 28,
             'AntiPatterns\\DataModeling\\' => 26,
@@ -61,6 +81,46 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
         'Tests\\Naming\\' => 
         array (
             0 => __DIR__ . '/../..' . '/tests/08-naming',
+        ),
+        'Tests\\Maintainability\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/09-maintainability',
+        ),
+        'Tests\\Integrations\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/10-integrations',
+        ),
+        'Tests\\Concurrency\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/11-concurrency',
+        ),
+        'Tests\\Performance\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/12-performance',
+        ),
+        'Tests\\Observability\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/13-observability',
+        ),
+        'Tests\\HomemadeFramework\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/14-homemade-framework',
+        ),
+        'Tests\\Deployment\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/15-deployment',
+        ),
+        'Tests\\Testing\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/16-testing',
+        ),
+        'Tests\\Domain\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/17-domain',
+        ),
+        'Tests\\Team\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/tests/18-team',
         ),
         'Tests\\ErrorHandling\\' => 
         array (
@@ -101,6 +161,46 @@ class ComposerStaticInit76123a935c81e0bbe234c32f0824366b
         'AntiPatterns\\Naming\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src/08-naming',
+        ),
+        'AntiPatterns\\Maintainability\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/09-maintainability',
+        ),
+        'AntiPatterns\\Integrations\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/10-integrations',
+        ),
+        'AntiPatterns\\Concurrency\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/11-concurrency',
+        ),
+        'AntiPatterns\\Performance\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/12-performance',
+        ),
+        'AntiPatterns\\Observability\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/13-observability',
+        ),
+        'AntiPatterns\\HomemadeFramework\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/14-homemade-framework',
+        ),
+        'AntiPatterns\\Deployment\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/15-deployment',
+        ),
+        'AntiPatterns\\Testing\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/16-testing',
+        ),
+        'AntiPatterns\\Domain\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/17-domain',
+        ),
+        'AntiPatterns\\Team\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/src/18-team',
         ),
         'AntiPatterns\\ErrorHandling\\' => 
         array (

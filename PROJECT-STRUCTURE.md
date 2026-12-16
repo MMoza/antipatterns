@@ -162,6 +162,16 @@ anti-patterns-repo/
 | **6. Database Design** | `06-database-design/` | 39-65 |
 | **7. Communication** | `07-communication/` | 35, 36, 37, 38 |
 | **8. Naming** | `08-naming/` | 31, 66-77 |
+| **9. Maintainability** | `09-maintainability/` | 30, 32, 33, 34 |
+| **10. Integrations** | `10-integrations/` | 78, 79, 80, 81 |
+| **11. Concurrency** | `11-concurrency/` | 82, 83, 84 |
+| **12. Performance** | `12-performance/` | 85, 86, 87 |
+| **13. Observability** | `13-observability/` | 88, 89, 90 |
+| **14. Homemade Framework** | `14-homemade-framework/` | 91, 92 |
+| **15. Deployment** | `15-deployment/` | 93, 94, 95 |
+| **16. Testing** | `16-testing/` | 96, 97, 98 |
+| **17. Domain** | `17-domain/` | 99, 100 |
+| **18. Team** | `18-team/` | 101, 102, 103, 104, 105, 106 |
 
 ---
 
