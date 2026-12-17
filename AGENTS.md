@@ -145,7 +145,7 @@ vendor/bin/phpunit tests/{GroupName}/
 | 2 | God Method | `ReturnDesk::process()`, 58 líneas con cinco trabajos |
 | 3 | Constructor Heavy | `new Invoice(1)` conecta, busca y gasta un número de factura |
 | 4 | Mutable Shared State | `$this->currentOrder`, `$this->cart` |
-| 5 | High Cognitive Load | Rastrear 7+ cosas para entender un flujo |
+| 5 | High Cognitive Load | Siete archivos para saber un precio |
 
 ### Archivos
 
