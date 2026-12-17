@@ -5,11 +5,14 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use AntiPatterns\Common\Database;
 use AntiPatterns\StructureAndArchitecture\antipattern\OrderManager;
+use AntiPatterns\StructureAndArchitecture\antipattern\ReturnDesk as LongReturnDesk;
+use AntiPatterns\StructureAndArchitecture\Outbox;
 use AntiPatterns\StructureAndArchitecture\solution\Config;
 use AntiPatterns\StructureAndArchitecture\solution\CreateOrderRequest;
 use AntiPatterns\StructureAndArchitecture\solution\OrderRepository;
 use AntiPatterns\StructureAndArchitecture\solution\OrderService;
 use AntiPatterns\StructureAndArchitecture\solution\PricingService;
+use AntiPatterns\StructureAndArchitecture\solution\Returns\ReturnDesk;
 use AntiPatterns\StructureAndArchitecture\solution\ShippingService;
 use AntiPatterns\StructureAndArchitecture\solution\ValueObjects\ProductId;
 
@@ -97,4 +100,23 @@ echo "   | Leaky Abstractions      | stdClass      | Typed objects     |\n";
 echo "   | Hardcoded Infra         | Magic numbers | Config object     |\n";
 echo "   | Infrastructure Leakage  | SQL inline    | Repository        |\n\n";
 
-echo "=== Fin del demo ===\n";
+echo "4. God Method: las devoluciones\n";
+echo "   ----------------------------\n";
+foreach (['Antes, un metodo largo' => LongReturnDesk::class, 'Despues, en pasos' => ReturnDesk::class] as $name => $class) {
+    echo "   $name\n";
+    foreach (['2026-03-10' => 'a tiempo', '2026-04-10' => 'fuera de plazo'] as $today => $when) {
+        Database::reset();
+        $db = Database::getInstance();
+        $db->exec('CREATE TABLE products (id INTEGER PRIMARY KEY, stock INTEGER)');
+        $db->exec('CREATE TABLE orders (id INTEGER PRIMARY KEY, product_id INTEGER, price REAL, quantity INTEGER, home_pickup INTEGER, delivered_at TEXT, status TEXT)');
+        $db->exec('CREATE TABLE refunds (order_id INTEGER, amount REAL)');
+        $db->exec('INSERT INTO products VALUES (1, 10)');
+        $db->exec("INSERT INTO orders VALUES (1, 1, 45, 2, 1, '2026-03-01', 'delivered')");
+
+        $message = (new $class($db, new Outbox()))->process(1, false, $today);
+        $refund = $db->query('SELECT amount FROM refunds')->fetchColumn() ?: 0;
+        $stock = $db->query('SELECT stock FROM products')->fetchColumn();
+        echo "   - Devuelve 2 $when. Correo: \"$message\". Dinero: $refund. Stock: 10 -> $stock\n";
+    }
+}
+echo "\n=== Fin del demo ===\n";

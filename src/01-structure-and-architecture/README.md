@@ -9,7 +9,7 @@ Cuando la **estructura y arquitectura** de un codigo legacy viola los principios
 | # | Antipatron | Como se manifiesta | Severidad |
 |---|---|---|---|
 | 1 | **God Class** | `OrderManager` con 15+ responsabilidades | 🔴 Critico |
-| 2 | **God Method** | `executeAction()` con switch de 15+ casos numericos | 🔴 Critico |
+| 2 | **God Method** | `ReturnDesk::process()`: 58 lineas que hacen cinco trabajos. Tambien `executeAction()`, con un switch de 15+ casos | 🔴 Critico |
 | 3 | **Inheritance Abuse** | `OrderManager extends BaseManager` - herencia como mecanismo de inyeccion de dependencias | 🟠 Alto |
 | 4 | **Constructor Heavy** | Constructor padre hace 8 cosas + hijo hace 5 mas | 🟠 Alto |
 | 5 | **High Cognitive Load** | Rastrear 7+ cosas para entender un flujo | 🟠 Alto |
@@ -53,6 +53,22 @@ public function executeAction(int $action, array $requestData): mixed {
 **Impacto:**
 - Dificultad extrema para añadir nuevas acciones
 - El metodo se convierte en bottleneck para cualquier cambio
+
+El ejemplo completo son las devoluciones de la tienda, en `antipattern/ReturnDesk.php`. Su metodo `process()` busca el pedido, decide si se acepta, calcula el dinero, guarda los cambios y avisa al cliente, todo mezclado:
+
+- **Cinco `if`, uno dentro de otro**: para entender una linea hay que recordar todos los anteriores
+- **Una variable que cambia de valor**: el correo promete 90 euros y se devuelven 84
+- **Guarda antes de decidir**: una devolucion rechazada suma 2 productos al almacen
+- **Cuesta probarlo**: para comprobar una resta hacen falta tablas, un pedido y un buzon
+
+La solucion esta en `solution/Returns/`: `process()` solo cuenta los pasos, cada paso tiene su metodo y las cuentas estan en `Refund`, que se prueba sin base de datos.
+
+| Aspecto | Antes | Despues |
+|---|---|---|
+| Lineas de `process()` | 58 | 19 |
+| `if` anidados | 5 | 1 |
+| El correo y la devolucion | 90 y 84 euros | 84 y 84 euros |
+| Una devolucion rechazada | Suma stock | No cambia nada |
 
 ### 3. Inheritance Abuse / Abuso de Herencia
 
@@ -188,6 +204,9 @@ src/01-structure-and-architecture/solution/
 ├── OrderService.php              # Order lifecycle only (replaces #1, #5)
 ├── PricingService.php            # Tax, discount, coupons (replaces #2)
 ├── ShippingService.php           # Shipping logic
+├── Returns/
+│   ├── ReturnDesk.php            # Devoluciones, paso a paso (replaces #2)
+│   └── Refund.php                # Cuanto se devuelve
 └── CustomerService.php           # Customer management
 ```
 
@@ -254,6 +273,10 @@ $result = $service->createOrder(new CreateOrderRequest(
 ```bash
 # Tests del antipatron (demuestran los problemas)
 vendor/bin/phpunit tests/01-structure-and-architecture/OrderManagerTest.php
+
+# God Method: el metodo largo y el metodo en pasos
+vendor/bin/phpunit tests/01-structure-and-architecture/ReturnDeskTest.php
+vendor/bin/phpunit tests/01-structure-and-architecture/RefundTest.php
 
 # Tests de la solucion (demuestran el comportamiento correcto)
 vendor/bin/phpunit tests/01-structure-and-architecture/OrderServiceTest.php
