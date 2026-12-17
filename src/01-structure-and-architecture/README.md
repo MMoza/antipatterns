@@ -10,7 +10,7 @@ Cuando la **estructura y arquitectura** de un codigo legacy viola los principios
 |---|---|---|---|
 | 1 | **God Class** | `OrderManager` con 15+ responsabilidades | 🔴 Critico |
 | 2 | **God Method** | `ReturnDesk::process()`: 58 lineas que hacen cinco trabajos. Tambien `executeAction()`, con un switch de 15+ casos | 🔴 Critico |
-| 3 | **Inheritance Abuse** | `OrderManager extends BaseManager` - herencia como mecanismo de inyeccion de dependencias | 🟠 Alto |
+| 3 | **Inheritance Abuse** | `WishList extends Cart`: hereda solo para reutilizar. Tambien `OrderManager extends BaseManager` | 🟠 Alto |
 | 4 | **Constructor Heavy** | Constructor padre hace 8 cosas + hijo hace 5 mas | 🟠 Alto |
 | 5 | **High Cognitive Load** | Rastrear 7+ cosas para entender un flujo | 🟠 Alto |
 | 6 | **Leaky Abstractions** | Getters exponen `stdClass` internos, SQL expuesto | 🟠 Alto |
@@ -88,6 +88,22 @@ class OrderManager extends BaseManager {
 **Impacto:**
 - Acoplamiento fuerte a la clase padre
 - Imposible cambiar la implementacion base sin afectar a todos los hijos
+
+El ejemplo completo es una lista de deseos, en `antipattern/Shopping/`. Hereda del carrito para no repetir `add()`, `remove()` y `products()`:
+
+- **Recibe lo que no quiere**: una lista de deseos acepta cupones y tiene `checkout()`
+- **Arrastra el comportamiento**: `add()` reserva stock, asi que apuntar un deseo deja el producto agotado
+- **Anula lo heredado**: su `checkout()` lanza un error, y `AutoCheckout` deja carritos sin pagar
+- **Pide dependencias que no usa**: para crearla hacen falta el stock y los cobros
+
+La solucion esta en `solution/Shopping/`: lo comun pasa a `ProductList`, y tanto `Cart` como `WishList` **tienen** una lista en lugar de heredar.
+
+| Aspecto | Antes | Despues |
+|---|---|---|
+| Relacion | `WishList` es un `Cart` | Los dos tienen una `ProductList` |
+| Apuntar un deseo | Reserva stock | No toca el stock |
+| Pagar una lista por error | Falla a mitad, con cobros hechos | PHP lo rechaza antes de cobrar |
+| Crear una lista | Stock y cobros | Nada |
 
 ### 4. Constructor Heavy / Constructor Sobrecargado
 
@@ -207,6 +223,11 @@ src/01-structure-and-architecture/solution/
 ├── Returns/
 │   ├── ReturnDesk.php            # Devoluciones, paso a paso (replaces #2)
 │   └── Refund.php                # Cuanto se devuelve
+├── Shopping/                     # Composicion en vez de herencia (replaces #3)
+│   ├── ProductList.php           # Lo comun
+│   ├── Cart.php
+│   ├── WishList.php
+│   └── AutoCheckout.php
 └── CustomerService.php           # Customer management
 ```
 
@@ -277,6 +298,10 @@ vendor/bin/phpunit tests/01-structure-and-architecture/OrderManagerTest.php
 # God Method: el metodo largo y el metodo en pasos
 vendor/bin/phpunit tests/01-structure-and-architecture/ReturnDeskTest.php
 vendor/bin/phpunit tests/01-structure-and-architecture/RefundTest.php
+
+# Inheritance Abuse: la lista que hereda del carrito y la que no
+vendor/bin/phpunit tests/01-structure-and-architecture/InheritedWishListTest.php
+vendor/bin/phpunit tests/01-structure-and-architecture/WishListTest.php
 
 # Tests de la solucion (demuestran el comportamiento correcto)
 vendor/bin/phpunit tests/01-structure-and-architecture/OrderServiceTest.php

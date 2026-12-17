@@ -6,7 +6,9 @@ require __DIR__ . '/../vendor/autoload.php';
 use AntiPatterns\Common\Database;
 use AntiPatterns\StructureAndArchitecture\antipattern\OrderManager;
 use AntiPatterns\StructureAndArchitecture\antipattern\ReturnDesk as LongReturnDesk;
+use AntiPatterns\StructureAndArchitecture\antipattern\Shopping\WishList as InheritedWishList;
 use AntiPatterns\StructureAndArchitecture\Outbox;
+use AntiPatterns\StructureAndArchitecture\Payments;
 use AntiPatterns\StructureAndArchitecture\solution\Config;
 use AntiPatterns\StructureAndArchitecture\solution\CreateOrderRequest;
 use AntiPatterns\StructureAndArchitecture\solution\OrderRepository;
@@ -14,7 +16,9 @@ use AntiPatterns\StructureAndArchitecture\solution\OrderService;
 use AntiPatterns\StructureAndArchitecture\solution\PricingService;
 use AntiPatterns\StructureAndArchitecture\solution\Returns\ReturnDesk;
 use AntiPatterns\StructureAndArchitecture\solution\ShippingService;
+use AntiPatterns\StructureAndArchitecture\solution\Shopping\WishList;
 use AntiPatterns\StructureAndArchitecture\solution\ValueObjects\ProductId;
+use AntiPatterns\StructureAndArchitecture\Stock;
 
 echo "=== 01 - God Class: Antes y Despues ===\n\n";
 
@@ -119,4 +123,13 @@ foreach (['Antes, un metodo largo' => LongReturnDesk::class, 'Despues, en pasos'
         echo "   - Devuelve 2 $when. Correo: \"$message\". Dinero: $refund. Stock: 10 -> $stock\n";
     }
 }
+echo "\n5. Inheritance Abuse: la lista de deseos\n";
+echo "   ------------------------------------\n";
+$stock = new Stock(['camara' => 1]);
+(new InheritedWishList($stock, new Payments()))->add('camara', 300.0);
+echo "   Antes, hereda del carrito. Apunto la ultima camara. Quedan: {$stock->available('camara')}\n";
+$stock = new Stock(['camara' => 1]);
+(new WishList())->add('camara', 300.0);
+echo "   Despues, tiene su lista.   Apunto la ultima camara. Quedan: {$stock->available('camara')}\n";
+
 echo "\n=== Fin del demo ===\n";
