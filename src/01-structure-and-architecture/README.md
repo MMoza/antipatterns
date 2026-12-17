@@ -15,7 +15,7 @@ Cuando la **estructura y arquitectura** de un codigo legacy viola los principios
 | 5 | **High Cognitive Load** | Siete archivos para saber un precio. Tambien `createOrder()`, con 7+ cosas que rastrear | 🟠 Alto |
 | 6 | **Leaky Abstractions** | Un catalogo que devuelve filas en centimos y pide SQL. Tambien los getters que exponen `stdClass` | 🟠 Alto |
 | 7 | **Hardcoded Infrastructure** | Carpeta, base de datos, direccion e ID (`579314`) escritos en el codigo | 🟠 Alto |
-| 8 | **Infrastructure Leakage** | Queries SQL inline mezclados con logica de negocio | 🟠 Alto |
+| 8 | **Infrastructure Leakage** | Las reglas de una tarjeta regalo, dentro del SQL y mezcladas con HTML y archivos | 🟡 Medio |
 
 ### 1. God Class / Clase Dios
 
@@ -262,6 +262,25 @@ public function createOrder(array $request): array {
 - La logica de dominio depende directamente de la implementacion de BD
 - Cambiar de base de datos requiere reescribir toda la clase
 
+El ejemplo completo es pagar con una tarjeta regalo, en `antipattern/GiftCards/GiftCardPayment.php`:
+
+- **Una regla dentro del SQL**: la caducidad es un trozo de la consulta, con la fecha de la base de datos
+- **Se pierde el motivo**: a quien tiene la tarjeta caducada le dice que no existe
+- **Un fallo tecnico cambia el resultado**: si no se puede guardar el recibo, el cliente ve un error, pero el saldo ya ha bajado de 50 a 20 euros
+- **El diseno y el cobro, juntos**: para cambiar el recibo hay que tocar el codigo que cobra
+- **Cuesta probar una regla**: hacen falta una tabla, el almacenamiento y una fecha que no se puede elegir
+
+La solucion esta en `solution/GiftCards/`: las reglas viven en `GiftCard`, sin infraestructura. Las tablas y los archivos quedan detras de las interfaces `GiftCards` y `Receipts`.
+
+| Aspecto | Antes | Despues |
+|---|---|---|
+| Una tarjeta caducada | "no existe" | "esta caducada" |
+| Falla el recibo | Error, y el saldo gastado | Pago hecho, recibo mas tarde |
+| Probar la caducidad | Tabla, archivos y la fecha de hoy | Un objeto y la fecha que quieras |
+| Cambiar el recibo | Tocar el codigo que cobra | Tocar `HtmlReceipts` |
+
+En que se diferencia del #6: alli es el catalogo quien deja salir los detalles. Aqui son las reglas las que los llevan dentro.
+
 ## Por que es un problema
 
 - **Imposible de testear unitariamente**: No puedes testear un metodo sin inicializar toda la clase y la BD
@@ -317,6 +336,14 @@ src/01-structure-and-architecture/solution/
 │   ├── Settings.php              # Lo que cambia de una maquina a otra
 │   ├── OrderExport.php
 │   └── WarehouseClient.php
+├── GiftCards/                    # Las reglas, sin infraestructura (replaces #8)
+│   ├── GiftCard.php              # Las reglas
+│   ├── CardRejected.php
+│   ├── GiftCards.php             # Interfaz
+│   ├── Receipts.php              # Interfaz
+│   ├── DatabaseGiftCards.php
+│   ├── HtmlReceipts.php
+│   └── GiftCardPayment.php       # Los pasos del pago
 └── CustomerService.php           # Customer management
 ```
 
@@ -403,6 +430,10 @@ vendor/bin/phpunit tests/01-structure-and-architecture/CatalogTest.php
 
 # Hardcoded Infrastructure: los datos del servidor en el codigo y en los ajustes
 vendor/bin/phpunit tests/01-structure-and-architecture/WarehouseTest.php
+
+# Infrastructure Leakage: el pago mezclado y las reglas solas
+vendor/bin/phpunit tests/01-structure-and-architecture/GiftCardPaymentTest.php
+vendor/bin/phpunit tests/01-structure-and-architecture/GiftCardTest.php
 
 # Tests de la solucion (demuestran el comportamiento correcto)
 vendor/bin/phpunit tests/01-structure-and-architecture/OrderServiceTest.php

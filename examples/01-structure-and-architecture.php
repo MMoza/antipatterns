@@ -7,12 +7,14 @@ use AntiPatterns\Common\Database;
 use AntiPatterns\StructureAndArchitecture\antipattern\Billing\Invoice as HeavyInvoice;
 use AntiPatterns\StructureAndArchitecture\antipattern\Catalog\Newsletter as LeakyNewsletter;
 use AntiPatterns\StructureAndArchitecture\antipattern\Catalog\ProductCatalog as LeakyCatalog;
+use AntiPatterns\StructureAndArchitecture\antipattern\GiftCards\GiftCardPayment as MixedPayment;
 use AntiPatterns\StructureAndArchitecture\antipattern\OrderManager;
 use AntiPatterns\StructureAndArchitecture\antipattern\Pricing\PriceFacade;
 use AntiPatterns\StructureAndArchitecture\antipattern\Pricing\SummerSale;
 use AntiPatterns\StructureAndArchitecture\antipattern\ReturnDesk as LongReturnDesk;
 use AntiPatterns\StructureAndArchitecture\antipattern\Shopping\WishList as InheritedWishList;
 use AntiPatterns\StructureAndArchitecture\antipattern\Warehouse\WarehouseClient as FixedWarehouseClient;
+use AntiPatterns\StructureAndArchitecture\FileStorage;
 use AntiPatterns\StructureAndArchitecture\Outbox;
 use AntiPatterns\StructureAndArchitecture\Payments;
 use AntiPatterns\StructureAndArchitecture\solution\Billing\InvoiceDesk;
@@ -21,6 +23,9 @@ use AntiPatterns\StructureAndArchitecture\solution\Catalog\Newsletter;
 use AntiPatterns\StructureAndArchitecture\Sender;
 use AntiPatterns\StructureAndArchitecture\solution\Config;
 use AntiPatterns\StructureAndArchitecture\solution\CreateOrderRequest;
+use AntiPatterns\StructureAndArchitecture\solution\GiftCards\DatabaseGiftCards;
+use AntiPatterns\StructureAndArchitecture\solution\GiftCards\GiftCardPayment;
+use AntiPatterns\StructureAndArchitecture\solution\GiftCards\HtmlReceipts;
 use AntiPatterns\StructureAndArchitecture\solution\OrderRepository;
 use AntiPatterns\StructureAndArchitecture\solution\OrderService;
 use AntiPatterns\StructureAndArchitecture\solution\Pricing\CustomerType;
@@ -196,5 +201,15 @@ foreach ($clients as $name => $create) {
     $client->askForStock('A1');
     echo "   $name -> ", implode(' y ', array_column($sender->requests, 'url')), "\n";
 }
+
+echo "\n10. Infrastructure Leakage: la tarjeta regalo\n";
+echo "    -----------------------------------------\n";
+Database::reset();
+$db = Database::getInstance();
+$db->exec('CREATE TABLE gift_cards (code TEXT, balance REAL, expires_at TEXT)');
+$db->exec("INSERT INTO gift_cards VALUES ('VIEJA', 50, '2020-01-01')");
+echo '    Pago con una tarjeta caducada. Antes   -> ', (new MixedPayment($db, new FileStorage()))->pay('VIEJA', 30.0), "\n";
+$payment = new GiftCardPayment(new DatabaseGiftCards($db), new HtmlReceipts(new FileStorage()));
+echo '                                   Despues -> ', $payment->pay('VIEJA', 30.0, new DateTimeImmutable('today')), "\n";
 
 echo "\n=== Fin del demo ===\n";
