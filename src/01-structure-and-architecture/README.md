@@ -12,10 +12,10 @@ Cuando la **estructura y arquitectura** de un codigo legacy viola los principios
 | 2 | **God Method** | `ReturnDesk::process()`: 58 lineas que hacen cinco trabajos. Tambien `executeAction()`, con un switch de 15+ casos | 🔴 Critico |
 | 3 | **Inheritance Abuse** | `WishList extends Cart`: hereda solo para reutilizar. Tambien `OrderManager extends BaseManager` | 🟠 Alto |
 | 4 | **Constructor Heavy** | `new Invoice(1)` conecta, busca y gasta un numero de factura. Tambien el de `BaseManager` | 🟠 Alto |
-| 5 | **High Cognitive Load** | Rastrear 7+ cosas para entender un flujo | 🟠 Alto |
-| 6 | **Leaky Abstractions** | Getters exponen `stdClass` internos, SQL expuesto | 🟠 Alto |
-| 7 | **Hardcoded Infrastructure** | IDs (`579314`), tax rates, magic numbers (`36`, `9000`) | 🟠 Alto |
-| 8 | **Infrastructure Leakage** | Queries SQL inline mezclados con logica de negocio | 🟠 Alto |
+| 5 | **High Cognitive Load** | Siete archivos para saber un precio. Tambien `createOrder()`, con 7+ cosas que rastrear | 🟠 Alto |
+| 6 | **Leaky Abstractions** | Un catalogo que devuelve filas en centimos y pide SQL. Tambien los getters que exponen `stdClass` | 🟠 Alto |
+| 7 | **Hardcoded Infrastructure** | Carpeta, base de datos, direccion e ID (`579314`) escritos en el codigo | 🟠 Alto |
+| 8 | **Infrastructure Leakage** | Las reglas de una tarjeta regalo, dentro del SQL y mezcladas con HTML y archivos | 🟡 Medio |
 
 ### 1. God Class / Clase Dios
 
@@ -156,6 +156,25 @@ Para entender `createOrder()` hay que rastrear:
 - Solo los desarrolladores mas veteranos pueden modificar codigo con confianza
 - Bus factor = 1 o 2
 
+El ejemplo completo es el precio de un producto, en `antipattern/Pricing/`. Son archivos pequenos y ordenados, pero hay que leer siete para saber cuanto paga un cliente Gold:
+
+- **Saltos que no cuentan nada**: `PriceFacade` llama a `PriceManager`, que llama a otra clase
+- **Nombres construidos con trozos**: si buscas `GoldPriceHandler`, parece que nadie la usa
+- **De la madre a la hija y vuelta**: el descuento empieza en una clase, baja a otra y vuelve a subir
+- **El numero esta lejos**: el 10 % vive en `Settings`, con una clave de texto
+- **Un cambio desde fuera**: leyendo el calculo salen 90 euros, pero `SummerSale` escucha un evento y resta 5
+
+La solucion esta en `solution/Pricing/`: `PriceCalculator` calcula el precio de arriba abajo en un metodo, y `CustomerType` da nombre a los tipos de cliente.
+
+| Aspecto | Antes | Despues |
+|---|---|---|
+| Archivos para entender un precio | 7 | 2 |
+| Buscar quien usa Gold | No sale nada | Salen todos los usos |
+| El 10 % | En `Settings` | Junto al calculo |
+| La oferta de verano | Escondida en un evento | Una linea del calculo |
+
+Los precios no cambian: un test compara los dos caminos.
+
 ### 6. Leaky Abstractions / Abstracciones Permeables
 
 Las abstracciones filtran detalles de implementacion que deberian estar ocultos.
@@ -172,6 +191,23 @@ $query = "SELECT * FROM orders WHERE id = $orderId AND store_id = $this->storeId
 **Impacto:**
 - Cambiar la implementacion interna requiere cambiar todos los consumidores
 - No se puede refactorizar sin romper compatibilidad
+
+El ejemplo completo es el catalogo de productos, en `antipattern/Catalog/`. `ProductCatalog` parece esconder la base de datos, pero quien lo usa tiene que conocerla:
+
+- **Devuelve la fila tal cual**: `prc_cents` va en centimos y `st` es un codigo
+- **Cada uno lo interpreta a su manera**: la pagina dice 19.99 euros y el boletin anuncia 1999
+- **Para preguntar hay que escribir SQL**: `search('st = 1 AND prc_cents < 2000')`
+- **Un cambio en la tabla llega a todos**: al renombrar la columna, la pagina ensena 0 euros
+- **Los errores salen sin traducir**: la pagina captura `PDOException`
+
+La solucion esta en `solution/Catalog/`: el catalogo es una interfaz que habla de productos y euros, y `DatabaseCatalog` es el unico que conoce la tabla.
+
+| Aspecto | Antes | Despues |
+|---|---|---|
+| Precio de la taza | 19.99 y 1999 euros | 19.99 en los dos |
+| Pedir ofertas | Con un trozo de SQL | `onSaleBelow(20)` |
+| Cambiar una columna | Buscar en todo el codigo | Cambiar `DatabaseCatalog` |
+| Usarlo sin base de datos | No se puede | `InMemoryCatalog` |
 
 ### 7. Hardcoded Infrastructure
 
@@ -190,6 +226,24 @@ if ($quantity >= 7) {             // Threshold hardcodeado
 - Imposible desplegar en un entorno con estructura diferente
 - Migracion de BD requiere buscar y reemplazar en todo el codigo
 
+El ejemplo completo es la conexion con el almacen, en `antipattern/Warehouse/`:
+
+- **Una carpeta que solo existe en el servidor**: en el portatil, la exportacion falla
+- **El nombre de la base de datos en la consulta**: en pruebas se llama `shop_test`, y tampoco funciona
+- **Un numero sin nombre**: `579314` es la primera tienda. Los pedidos de la segunda irian a su nombre
+- **Una prueba llega al almacen de verdad**: la direccion es siempre la misma
+- **La direccion esta copiada**: el almacen se mudo, y solo se cambio en uno de los dos sitios
+
+La solucion esta en `solution/Warehouse/`: `Settings` reune los cuatro datos que cambian de una maquina a otra, y cada clase recibe solo los que necesita.
+
+| Aspecto | Antes | Despues |
+|---|---|---|
+| Ejecutarlo en el portatil | Falla | Funciona |
+| Enviar un pedido de prueba | Llega al almacen de verdad | Se queda en el portatil |
+| El almacen se muda | Buscar las copias | Cambiar un ajuste |
+| Abrir otra tienda | Cambiar el codigo | Cambiar un ajuste |
+| Falta un dato | Se descubre al usarlo | Avisa al arrancar y dice cual |
+
 ### 8. Infrastructure Leakage
 
 Detalles de infraestructura (SQL, templates) se filtran en la logica de negocio.
@@ -207,6 +261,25 @@ public function createOrder(array $request): array {
 **Impacto:**
 - La logica de dominio depende directamente de la implementacion de BD
 - Cambiar de base de datos requiere reescribir toda la clase
+
+El ejemplo completo es pagar con una tarjeta regalo, en `antipattern/GiftCards/GiftCardPayment.php`:
+
+- **Una regla dentro del SQL**: la caducidad es un trozo de la consulta, con la fecha de la base de datos
+- **Se pierde el motivo**: a quien tiene la tarjeta caducada le dice que no existe
+- **Un fallo tecnico cambia el resultado**: si no se puede guardar el recibo, el cliente ve un error, pero el saldo ya ha bajado de 50 a 20 euros
+- **El diseno y el cobro, juntos**: para cambiar el recibo hay que tocar el codigo que cobra
+- **Cuesta probar una regla**: hacen falta una tabla, el almacenamiento y una fecha que no se puede elegir
+
+La solucion esta en `solution/GiftCards/`: las reglas viven en `GiftCard`, sin infraestructura. Las tablas y los archivos quedan detras de las interfaces `GiftCards` y `Receipts`.
+
+| Aspecto | Antes | Despues |
+|---|---|---|
+| Una tarjeta caducada | "no existe" | "esta caducada" |
+| Falla el recibo | Error, y el saldo gastado | Pago hecho, recibo mas tarde |
+| Probar la caducidad | Tabla, archivos y la fecha de hoy | Un objeto y la fecha que quieras |
+| Cambiar el recibo | Tocar el codigo que cobra | Tocar `HtmlReceipts` |
+
+En que se diferencia del #6: alli es el catalogo quien deja salir los detalles. Aqui son las reglas las que los llevan dentro.
 
 ## Por que es un problema
 
@@ -248,6 +321,29 @@ src/01-structure-and-architecture/solution/
 │   ├── Order.php
 │   ├── Invoice.php
 │   └── InvoiceDesk.php           # Busca pedidos y emite facturas
+├── Pricing/                      # Un calculo que se lee de arriba abajo (replaces #5)
+│   ├── CustomerType.php
+│   └── PriceCalculator.php
+├── Catalog/                      # Los detalles, escondidos de verdad (replaces #6)
+│   ├── Product.php
+│   ├── ProductCatalog.php        # Interfaz
+│   ├── DatabaseCatalog.php       # El unico que conoce la tabla
+│   ├── InMemoryCatalog.php
+│   ├── CatalogUnavailable.php
+│   ├── ProductPage.php
+│   └── Newsletter.php
+├── Warehouse/                    # Ajustes fuera del codigo (replaces #7)
+│   ├── Settings.php              # Lo que cambia de una maquina a otra
+│   ├── OrderExport.php
+│   └── WarehouseClient.php
+├── GiftCards/                    # Las reglas, sin infraestructura (replaces #8)
+│   ├── GiftCard.php              # Las reglas
+│   ├── CardRejected.php
+│   ├── GiftCards.php             # Interfaz
+│   ├── Receipts.php              # Interfaz
+│   ├── DatabaseGiftCards.php
+│   ├── HtmlReceipts.php
+│   └── GiftCardPayment.php       # Los pasos del pago
 └── CustomerService.php           # Customer management
 ```
 
@@ -325,6 +421,19 @@ vendor/bin/phpunit tests/01-structure-and-architecture/WishListTest.php
 
 # Constructor Heavy: la factura que hace de todo al crearse y la que no
 vendor/bin/phpunit tests/01-structure-and-architecture/InvoiceTest.php
+
+# High Cognitive Load: el mismo precio por siete archivos y por dos
+vendor/bin/phpunit tests/01-structure-and-architecture/PriceTest.php
+
+# Leaky Abstractions: el catalogo con los detalles a la vista y escondidos
+vendor/bin/phpunit tests/01-structure-and-architecture/CatalogTest.php
+
+# Hardcoded Infrastructure: los datos del servidor en el codigo y en los ajustes
+vendor/bin/phpunit tests/01-structure-and-architecture/WarehouseTest.php
+
+# Infrastructure Leakage: el pago mezclado y las reglas solas
+vendor/bin/phpunit tests/01-structure-and-architecture/GiftCardPaymentTest.php
+vendor/bin/phpunit tests/01-structure-and-architecture/GiftCardTest.php
 
 # Tests de la solucion (demuestran el comportamiento correcto)
 vendor/bin/phpunit tests/01-structure-and-architecture/OrderServiceTest.php

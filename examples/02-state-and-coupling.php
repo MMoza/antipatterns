@@ -4,8 +4,10 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 use AntiPatterns\Common\Database;
+use AntiPatterns\StateAndCoupling\antipattern\Orders\OrderDesk;
 use AntiPatterns\StateAndCoupling\antipattern\ReservationContext;
 use AntiPatterns\StateAndCoupling\solution\BookingWorkflow;
+use AntiPatterns\StateAndCoupling\solution\Orders\Order;
 use AntiPatterns\StateAndCoupling\solution\PricingCalculator;
 use AntiPatterns\StateAndCoupling\solution\ReservationFactory;
 use AntiPatterns\StateAndCoupling\solution\ShippingCalculator;
@@ -106,5 +108,20 @@ echo "   | Service Locator         | Estado interno     | DI por constructor |\n
 echo "   | Hidden Side Effects     | Getters modifican  | Funciones puras    |\n";
 echo "   | Recursive Instantiation | Cadenas ocultas    | DI explicita       |\n";
 echo "   | Environment Scattered   | Logica esparcida   | Config inyectada   |\n\n";
+
+echo "4. Mutable Shared State: el mostrador\n";
+echo "   ---------------------------------\n";
+echo "   Ana compra una silla de 100 con un cupon del 20 %. Despues, Luis compra una lampara de 50.\n";
+$desk = new OrderDesk();
+$desk->start('Ana');
+$desk->add('Silla', 100.0);
+$desk->applyCoupon(20);
+$ana = $desk->summary();
+$desk->start('Luis');
+$desk->add('Lampara', 50.0);
+echo "   Antes   -> $ana. {$desk->summary()}\n";
+$ana = (new Order('Ana'))->with('Silla', 100.0)->withCoupon(20);
+$luis = (new Order('Luis'))->with('Lampara', 50.0);
+echo "   Despues -> {$ana->summary()}. {$luis->summary()}\n\n";
 
 echo "=== Fin del demo ===\n";
