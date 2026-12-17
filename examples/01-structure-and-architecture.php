@@ -6,6 +6,8 @@ require __DIR__ . '/../vendor/autoload.php';
 use AntiPatterns\Common\Database;
 use AntiPatterns\StructureAndArchitecture\antipattern\Billing\Invoice as HeavyInvoice;
 use AntiPatterns\StructureAndArchitecture\antipattern\OrderManager;
+use AntiPatterns\StructureAndArchitecture\antipattern\Pricing\PriceFacade;
+use AntiPatterns\StructureAndArchitecture\antipattern\Pricing\SummerSale;
 use AntiPatterns\StructureAndArchitecture\antipattern\ReturnDesk as LongReturnDesk;
 use AntiPatterns\StructureAndArchitecture\antipattern\Shopping\WishList as InheritedWishList;
 use AntiPatterns\StructureAndArchitecture\Outbox;
@@ -15,6 +17,8 @@ use AntiPatterns\StructureAndArchitecture\solution\Config;
 use AntiPatterns\StructureAndArchitecture\solution\CreateOrderRequest;
 use AntiPatterns\StructureAndArchitecture\solution\OrderRepository;
 use AntiPatterns\StructureAndArchitecture\solution\OrderService;
+use AntiPatterns\StructureAndArchitecture\solution\Pricing\CustomerType;
+use AntiPatterns\StructureAndArchitecture\solution\Pricing\PriceCalculator;
 use AntiPatterns\StructureAndArchitecture\solution\PricingService;
 use AntiPatterns\StructureAndArchitecture\solution\Returns\ReturnDesk;
 use AntiPatterns\StructureAndArchitecture\solution\ShippingService;
@@ -155,5 +159,11 @@ foreach ([1, 2, 3] as $id) {
     $desk->findOrder($id)->total();
 }
 echo '   Despues -> ', $desk->issue(1)->text(), "\n";
+
+echo "\n7. High Cognitive Load: un precio\n";
+echo "   ------------------------------\n";
+SummerSale::register();
+echo '   Antes, siete archivos  -> ', (new PriceFacade())->price(100.0, 'gold'), " euros\n";
+echo '   Despues, dos archivos  -> ', (new PriceCalculator(summerSale: true))->price(100.0, CustomerType::Gold), " euros\n";
 
 echo "\n=== Fin del demo ===\n";
