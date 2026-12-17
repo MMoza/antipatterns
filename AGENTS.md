@@ -142,7 +142,7 @@ vendor/bin/phpunit tests/{GroupName}/
 | # | Antipatrón | Cómo se manifiesta |
 |---|---|---|
 | 1 | God Class | `OrderManager` con 15+ responsabilidades |
-| 2 | God Method | `executeAction()` con switch numérico |
+| 2 | God Method | `ReturnDesk::process()`, 58 líneas con cinco trabajos |
 | 3 | Constructor Heavy | Constructor que hace 10 cosas |
 | 4 | Mutable Shared State | `$this->currentOrder`, `$this->cart` |
 | 5 | High Cognitive Load | Rastrear 7+ cosas para entender un flujo |
