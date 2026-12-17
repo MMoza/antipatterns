@@ -8,7 +8,7 @@ Cuando una clase mantiene **estado mutable compartido** entre sus metodos, se cr
 
 | # | Antipatron | Como se manifiesta | Severidad |
 |---|---|---|---|
-| 9 | **Mutable Shared State** | `$this->context` se modifica desde todos los metodos | 🔴 Critico |
+| 9 | **Mutable Shared State** | Un `OrderDesk` para todos los clientes. Tambien `$this->context`, que cambian todos los metodos | 🔴 Critico |
 | 10 | **Action at Distance** | Cambiar un flag afecta metodos no relacionados | 🟠 Alto |
 | 11 | **Temporal Coupling** | Los metodos deben llamarse en orden especifico | 🟠 Alto |
 | 12 | **Implicit Workflow** | El flujo esta en comentarios, no en codigo | 🟡 Medio |
@@ -30,6 +30,23 @@ private ?object $customer;
 $this->context['total'] = $newTotal;
 $this->currentReservation = (object) $row;
 ```
+
+El ejemplo completo es un mostrador, en `antipattern/Orders/OrderDesk.php`. Usa las mismas propiedades para todos los clientes:
+
+- **Todos cambian lo mismo**: cinco metodos escriben o entregan los mismos datos
+- **Quedan restos del anterior**: Ana usa un cupon del 20 % y Luis, que viene despues, paga 40 euros en vez de 50
+- **Preguntar cambia la respuesta**: `total()` da 80 y, al repetir, 64
+- **La lista se entrega sin copiar**: una vista previa mete papel de regalo en el pedido
+- **El resultado depende del orden**: la misma compra cuesta distinto segun quien haya venido antes
+
+La solucion esta en `solution/Orders/`: cada cliente tiene su `Order`, que no cambia. Cada cambio devuelve un pedido nuevo.
+
+| Aspecto | Antes | Despues |
+|---|---|---|
+| Luis compra despues de Ana | 40 euros | 50 euros |
+| Preguntar el total dos veces | 80 y 64 | 80 y 80 |
+| Ver el envoltorio de regalo | Cambia el pedido | No lo toca |
+| Empezar con otro cliente | Acordarse de limpiar | Un pedido nuevo |
 
 ### 10. Action at Distance
 
@@ -170,7 +187,10 @@ src/02-state-and-coupling/solution/
 ├── ShippingCalculator.php    # Funcion pura de calculo (replaces #14, #16)
 ├── PricingCalculator.php     # Funcion pura de precios
 ├── Coupon.php                # Value object para cupones
-└── BookingWorkflow.php       # Workflow explicito paso a paso (replaces #12)
+├── BookingWorkflow.php       # Workflow explicito paso a paso (replaces #12)
+└── Orders/                   # Un pedido por cliente, que no cambia (replaces #9)
+    ├── Order.php
+    └── GiftPreview.php
 ```
 
 ### Principios aplicados
@@ -223,6 +243,10 @@ vendor/bin/phpunit tests/02-state-and-coupling/ReservationContextTest.php
 
 # Tests de la solucion (demuestran el comportamiento correcto)
 vendor/bin/phpunit tests/02-state-and-coupling/BookingWorkflowTest.php
+
+# Mutable Shared State: el mostrador compartido y un pedido por cliente
+vendor/bin/phpunit tests/02-state-and-coupling/OrderDeskTest.php
+vendor/bin/phpunit tests/02-state-and-coupling/OrderTest.php
 
 # Todos los tests del grupo
 vendor/bin/phpunit tests/02-state-and-coupling/
