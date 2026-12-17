@@ -12,7 +12,7 @@ Cuando la **estructura y arquitectura** de un codigo legacy viola los principios
 | 2 | **God Method** | `ReturnDesk::process()`: 58 lineas que hacen cinco trabajos. Tambien `executeAction()`, con un switch de 15+ casos | 🔴 Critico |
 | 3 | **Inheritance Abuse** | `WishList extends Cart`: hereda solo para reutilizar. Tambien `OrderManager extends BaseManager` | 🟠 Alto |
 | 4 | **Constructor Heavy** | `new Invoice(1)` conecta, busca y gasta un numero de factura. Tambien el de `BaseManager` | 🟠 Alto |
-| 5 | **High Cognitive Load** | Rastrear 7+ cosas para entender un flujo | 🟠 Alto |
+| 5 | **High Cognitive Load** | Siete archivos para saber un precio. Tambien `createOrder()`, con 7+ cosas que rastrear | 🟠 Alto |
 | 6 | **Leaky Abstractions** | Getters exponen `stdClass` internos, SQL expuesto | 🟠 Alto |
 | 7 | **Hardcoded Infrastructure** | IDs (`579314`), tax rates, magic numbers (`36`, `9000`) | 🟠 Alto |
 | 8 | **Infrastructure Leakage** | Queries SQL inline mezclados con logica de negocio | 🟠 Alto |
@@ -156,6 +156,25 @@ Para entender `createOrder()` hay que rastrear:
 - Solo los desarrolladores mas veteranos pueden modificar codigo con confianza
 - Bus factor = 1 o 2
 
+El ejemplo completo es el precio de un producto, en `antipattern/Pricing/`. Son archivos pequenos y ordenados, pero hay que leer siete para saber cuanto paga un cliente Gold:
+
+- **Saltos que no cuentan nada**: `PriceFacade` llama a `PriceManager`, que llama a otra clase
+- **Nombres construidos con trozos**: si buscas `GoldPriceHandler`, parece que nadie la usa
+- **De la madre a la hija y vuelta**: el descuento empieza en una clase, baja a otra y vuelve a subir
+- **El numero esta lejos**: el 10 % vive en `Settings`, con una clave de texto
+- **Un cambio desde fuera**: leyendo el calculo salen 90 euros, pero `SummerSale` escucha un evento y resta 5
+
+La solucion esta en `solution/Pricing/`: `PriceCalculator` calcula el precio de arriba abajo en un metodo, y `CustomerType` da nombre a los tipos de cliente.
+
+| Aspecto | Antes | Despues |
+|---|---|---|
+| Archivos para entender un precio | 7 | 2 |
+| Buscar quien usa Gold | No sale nada | Salen todos los usos |
+| El 10 % | En `Settings` | Junto al calculo |
+| La oferta de verano | Escondida en un evento | Una linea del calculo |
+
+Los precios no cambian: un test compara los dos caminos.
+
 ### 6. Leaky Abstractions / Abstracciones Permeables
 
 Las abstracciones filtran detalles de implementacion que deberian estar ocultos.
@@ -248,6 +267,9 @@ src/01-structure-and-architecture/solution/
 │   ├── Order.php
 │   ├── Invoice.php
 │   └── InvoiceDesk.php           # Busca pedidos y emite facturas
+├── Pricing/                      # Un calculo que se lee de arriba abajo (replaces #5)
+│   ├── CustomerType.php
+│   └── PriceCalculator.php
 └── CustomerService.php           # Customer management
 ```
 
@@ -325,6 +347,9 @@ vendor/bin/phpunit tests/01-structure-and-architecture/WishListTest.php
 
 # Constructor Heavy: la factura que hace de todo al crearse y la que no
 vendor/bin/phpunit tests/01-structure-and-architecture/InvoiceTest.php
+
+# High Cognitive Load: el mismo precio por siete archivos y por dos
+vendor/bin/phpunit tests/01-structure-and-architecture/PriceTest.php
 
 # Tests de la solucion (demuestran el comportamiento correcto)
 vendor/bin/phpunit tests/01-structure-and-architecture/OrderServiceTest.php
