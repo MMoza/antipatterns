@@ -4,11 +4,13 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 use AntiPatterns\Common\Database;
+use AntiPatterns\StructureAndArchitecture\antipattern\Billing\Invoice as HeavyInvoice;
 use AntiPatterns\StructureAndArchitecture\antipattern\OrderManager;
 use AntiPatterns\StructureAndArchitecture\antipattern\ReturnDesk as LongReturnDesk;
 use AntiPatterns\StructureAndArchitecture\antipattern\Shopping\WishList as InheritedWishList;
 use AntiPatterns\StructureAndArchitecture\Outbox;
 use AntiPatterns\StructureAndArchitecture\Payments;
+use AntiPatterns\StructureAndArchitecture\solution\Billing\InvoiceDesk;
 use AntiPatterns\StructureAndArchitecture\solution\Config;
 use AntiPatterns\StructureAndArchitecture\solution\CreateOrderRequest;
 use AntiPatterns\StructureAndArchitecture\solution\OrderRepository;
@@ -131,5 +133,27 @@ echo "   Antes, hereda del carrito. Apunto la ultima camara. Quedan: {$stock->av
 $stock = new Stock(['camara' => 1]);
 (new WishList())->add('camara', 300.0);
 echo "   Despues, tiene su lista.   Apunto la ultima camara. Quedan: {$stock->available('camara')}\n";
+
+echo "\n6. Constructor Heavy: las facturas\n";
+echo "   ------------------------------\n";
+Database::reset();
+$db = Database::getInstance();
+$db->exec('CREATE TABLE shop (name TEXT)');
+$db->exec('CREATE TABLE counters (last_invoice INTEGER)');
+$db->exec('CREATE TABLE orders (id INTEGER PRIMARY KEY, price REAL, quantity INTEGER, tax INTEGER)');
+$db->exec("INSERT INTO shop VALUES ('Mi tienda')");
+$db->exec('INSERT INTO counters VALUES (40)');
+$db->exec('INSERT INTO orders VALUES (1, 50, 2, 21), (2, 10, 1, 21), (3, 20, 1, 10)');
+echo "   La ultima factura es la 40. Miro 3 totales y emito una.\n";
+foreach ([1, 2, 3] as $id) {
+    (new HeavyInvoice($id))->total();
+}
+echo '   Antes   -> ', (new HeavyInvoice(1))->text(), "\n";
+$db->exec('UPDATE counters SET last_invoice = 40');
+$desk = new InvoiceDesk($db);
+foreach ([1, 2, 3] as $id) {
+    $desk->findOrder($id)->total();
+}
+echo '   Despues -> ', $desk->issue(1)->text(), "\n";
 
 echo "\n=== Fin del demo ===\n";
