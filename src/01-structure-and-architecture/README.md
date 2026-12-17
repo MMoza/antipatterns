@@ -11,7 +11,7 @@ Cuando la **estructura y arquitectura** de un codigo legacy viola los principios
 | 1 | **God Class** | `OrderManager` con 15+ responsabilidades | 🔴 Critico |
 | 2 | **God Method** | `ReturnDesk::process()`: 58 lineas que hacen cinco trabajos. Tambien `executeAction()`, con un switch de 15+ casos | 🔴 Critico |
 | 3 | **Inheritance Abuse** | `WishList extends Cart`: hereda solo para reutilizar. Tambien `OrderManager extends BaseManager` | 🟠 Alto |
-| 4 | **Constructor Heavy** | Constructor padre hace 8 cosas + hijo hace 5 mas | 🟠 Alto |
+| 4 | **Constructor Heavy** | `new Invoice(1)` conecta, busca y gasta un numero de factura. Tambien el de `BaseManager` | 🟠 Alto |
 | 5 | **High Cognitive Load** | Rastrear 7+ cosas para entender un flujo | 🟠 Alto |
 | 6 | **Leaky Abstractions** | Getters exponen `stdClass` internos, SQL expuesto | 🟠 Alto |
 | 7 | **Hardcoded Infrastructure** | IDs (`579314`), tax rates, magic numbers (`36`, `9000`) | 🟠 Alto |
@@ -123,6 +123,22 @@ El constructor realiza demasiada inicializacion y tiene efectos secundarios.
 - Imposible instanciar la clase sin un contexto completo
 - Testing requiere mockear toda la cadena de inicializacion
 
+El ejemplo completo son las facturas, en `antipattern/Billing/Invoice.php`. El constructor conecta, carga la tienda, gasta un numero y busca el pedido:
+
+- **Crear el objeto ya cambia datos**: con la ultima factura en la 40, mirar tres totales hace que la siguiente sea la 44
+- **No se ve lo que necesita**: pide un `int`, y por dentro usa una conexion global y tres tablas
+- **Falla a medias**: si el pedido no existe no hay factura, pero el numero ya se ha gastado
+- **Trabaja de mas**: son 12 consultas para ver 3 totales
+
+La solucion esta en `solution/Billing/`: el constructor de `Invoice` solo guarda datos, `Order` sabe su total y `InvoiceDesk::issue()` emite la factura cuando se le pide.
+
+| Aspecto | Antes | Despues |
+|---|---|---|
+| Mirar 3 totales | Gasta 3 numeros | No gasta ninguno |
+| Consultas para 3 totales | 12 | 3 |
+| Un pedido que no existe | Gasta un numero | No cambia nada |
+| Lo que necesita | Escondido | En el constructor |
+
 ### 5. High Cognitive Load Architecture
 
 La arquitectura requiere mantener demasiado contexto mental para entender el flujo.
@@ -228,6 +244,10 @@ src/01-structure-and-architecture/solution/
 │   ├── Cart.php
 │   ├── WishList.php
 │   └── AutoCheckout.php
+├── Billing/                      # Constructores que solo guardan (replaces #4)
+│   ├── Order.php
+│   ├── Invoice.php
+│   └── InvoiceDesk.php           # Busca pedidos y emite facturas
 └── CustomerService.php           # Customer management
 ```
 
@@ -302,6 +322,9 @@ vendor/bin/phpunit tests/01-structure-and-architecture/RefundTest.php
 # Inheritance Abuse: la lista que hereda del carrito y la que no
 vendor/bin/phpunit tests/01-structure-and-architecture/InheritedWishListTest.php
 vendor/bin/phpunit tests/01-structure-and-architecture/WishListTest.php
+
+# Constructor Heavy: la factura que hace de todo al crearse y la que no
+vendor/bin/phpunit tests/01-structure-and-architecture/InvoiceTest.php
 
 # Tests de la solucion (demuestran el comportamiento correcto)
 vendor/bin/phpunit tests/01-structure-and-architecture/OrderServiceTest.php
