@@ -14,7 +14,7 @@ Cuando la **estructura y arquitectura** de un codigo legacy viola los principios
 | 4 | **Constructor Heavy** | `new Invoice(1)` conecta, busca y gasta un numero de factura. Tambien el de `BaseManager` | 🟠 Alto |
 | 5 | **High Cognitive Load** | Siete archivos para saber un precio. Tambien `createOrder()`, con 7+ cosas que rastrear | 🟠 Alto |
 | 6 | **Leaky Abstractions** | Un catalogo que devuelve filas en centimos y pide SQL. Tambien los getters que exponen `stdClass` | 🟠 Alto |
-| 7 | **Hardcoded Infrastructure** | IDs (`579314`), tax rates, magic numbers (`36`, `9000`) | 🟠 Alto |
+| 7 | **Hardcoded Infrastructure** | Carpeta, base de datos, direccion e ID (`579314`) escritos en el codigo | 🟠 Alto |
 | 8 | **Infrastructure Leakage** | Queries SQL inline mezclados con logica de negocio | 🟠 Alto |
 
 ### 1. God Class / Clase Dios
@@ -226,6 +226,24 @@ if ($quantity >= 7) {             // Threshold hardcodeado
 - Imposible desplegar en un entorno con estructura diferente
 - Migracion de BD requiere buscar y reemplazar en todo el codigo
 
+El ejemplo completo es la conexion con el almacen, en `antipattern/Warehouse/`:
+
+- **Una carpeta que solo existe en el servidor**: en el portatil, la exportacion falla
+- **El nombre de la base de datos en la consulta**: en pruebas se llama `shop_test`, y tampoco funciona
+- **Un numero sin nombre**: `579314` es la primera tienda. Los pedidos de la segunda irian a su nombre
+- **Una prueba llega al almacen de verdad**: la direccion es siempre la misma
+- **La direccion esta copiada**: el almacen se mudo, y solo se cambio en uno de los dos sitios
+
+La solucion esta en `solution/Warehouse/`: `Settings` reune los cuatro datos que cambian de una maquina a otra, y cada clase recibe solo los que necesita.
+
+| Aspecto | Antes | Despues |
+|---|---|---|
+| Ejecutarlo en el portatil | Falla | Funciona |
+| Enviar un pedido de prueba | Llega al almacen de verdad | Se queda en el portatil |
+| El almacen se muda | Buscar las copias | Cambiar un ajuste |
+| Abrir otra tienda | Cambiar el codigo | Cambiar un ajuste |
+| Falta un dato | Se descubre al usarlo | Avisa al arrancar y dice cual |
+
 ### 8. Infrastructure Leakage
 
 Detalles de infraestructura (SQL, templates) se filtran en la logica de negocio.
@@ -295,6 +313,10 @@ src/01-structure-and-architecture/solution/
 │   ├── CatalogUnavailable.php
 │   ├── ProductPage.php
 │   └── Newsletter.php
+├── Warehouse/                    # Ajustes fuera del codigo (replaces #7)
+│   ├── Settings.php              # Lo que cambia de una maquina a otra
+│   ├── OrderExport.php
+│   └── WarehouseClient.php
 └── CustomerService.php           # Customer management
 ```
 
@@ -378,6 +400,9 @@ vendor/bin/phpunit tests/01-structure-and-architecture/PriceTest.php
 
 # Leaky Abstractions: el catalogo con los detalles a la vista y escondidos
 vendor/bin/phpunit tests/01-structure-and-architecture/CatalogTest.php
+
+# Hardcoded Infrastructure: los datos del servidor en el codigo y en los ajustes
+vendor/bin/phpunit tests/01-structure-and-architecture/WarehouseTest.php
 
 # Tests de la solucion (demuestran el comportamiento correcto)
 vendor/bin/phpunit tests/01-structure-and-architecture/OrderServiceTest.php

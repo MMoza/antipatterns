@@ -12,11 +12,13 @@ use AntiPatterns\StructureAndArchitecture\antipattern\Pricing\PriceFacade;
 use AntiPatterns\StructureAndArchitecture\antipattern\Pricing\SummerSale;
 use AntiPatterns\StructureAndArchitecture\antipattern\ReturnDesk as LongReturnDesk;
 use AntiPatterns\StructureAndArchitecture\antipattern\Shopping\WishList as InheritedWishList;
+use AntiPatterns\StructureAndArchitecture\antipattern\Warehouse\WarehouseClient as FixedWarehouseClient;
 use AntiPatterns\StructureAndArchitecture\Outbox;
 use AntiPatterns\StructureAndArchitecture\Payments;
 use AntiPatterns\StructureAndArchitecture\solution\Billing\InvoiceDesk;
 use AntiPatterns\StructureAndArchitecture\solution\Catalog\DatabaseCatalog;
 use AntiPatterns\StructureAndArchitecture\solution\Catalog\Newsletter;
+use AntiPatterns\StructureAndArchitecture\Sender;
 use AntiPatterns\StructureAndArchitecture\solution\Config;
 use AntiPatterns\StructureAndArchitecture\solution\CreateOrderRequest;
 use AntiPatterns\StructureAndArchitecture\solution\OrderRepository;
@@ -28,6 +30,7 @@ use AntiPatterns\StructureAndArchitecture\solution\Returns\ReturnDesk;
 use AntiPatterns\StructureAndArchitecture\solution\ShippingService;
 use AntiPatterns\StructureAndArchitecture\solution\Shopping\WishList;
 use AntiPatterns\StructureAndArchitecture\solution\ValueObjects\ProductId;
+use AntiPatterns\StructureAndArchitecture\solution\Warehouse\WarehouseClient;
 use AntiPatterns\StructureAndArchitecture\Stock;
 
 echo "=== 01 - God Class: Antes y Despues ===\n\n";
@@ -178,5 +181,20 @@ $db->exec('CREATE TABLE products (sku TEXT, name TEXT, prc_cents INTEGER, st INT
 $db->exec("INSERT INTO products VALUES ('A1', 'Taza', 1999, 1)");
 echo '   Antes   -> ', (new LeakyNewsletter(new LeakyCatalog($db)))->offers()[0], "\n";
 echo '   Despues -> ', (new Newsletter(new DatabaseCatalog($db)))->offers()[0], "\n";
+
+echo "\n9. Hardcoded Infrastructure: el almacen\n";
+echo "   ------------------------------------\n";
+echo "   Envio un pedido de prueba y pido stock desde el portatil.\n";
+$clients = [
+    'Antes  ' => fn (Sender $sender) => new FixedWarehouseClient($sender),
+    'Despues' => fn (Sender $sender) => new WarehouseClient($sender, 'http://localhost:8080', shopId: 2),
+];
+foreach ($clients as $name => $create) {
+    $sender = new Sender();
+    $client = $create($sender);
+    $client->sendOrder(1);
+    $client->askForStock('A1');
+    echo "   $name -> ", implode(' y ', array_column($sender->requests, 'url')), "\n";
+}
 
 echo "\n=== Fin del demo ===\n";
