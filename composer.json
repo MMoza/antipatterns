@@ -28,7 +28,8 @@
             "AntiPatterns\\Deployment\\": "src/15-deployment/",
             "AntiPatterns\\Testing\\": "src/16-testing/",
             "AntiPatterns\\Domain\\": "src/17-domain/",
-            "AntiPatterns\\Team\\": "src/18-team/"
+            "AntiPatterns\\Team\\": "src/18-team/",
+            "AntiPatterns\\Architecture\\": "src/architecture/"
         }
     },
     "autoload-dev": {
@@ -50,7 +51,8 @@
             "Tests\\Deployment\\": "tests/15-deployment/",
             "Tests\\Testing\\": "tests/16-testing/",
             "Tests\\Domain\\": "tests/17-domain/",
-            "Tests\\Team\\": "tests/18-team/"
+            "Tests\\Team\\": "tests/18-team/",
+            "Tests\\Architecture\\": "tests/architecture/"
         }
     }
 }

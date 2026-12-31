@@ -12,6 +12,11 @@ Cada grupo tematico contiene:
 - `solution/` - Codigo refactorizado con buenas practicas
 - `README.md` - Documentacion del patron y la solucion
 
+## Arquitectura
+
+`src/architecture/` reune patrones de arquitectura con el mismo dominio. Ver
+[src/architecture/README.md](src/architecture/README.md).
+
 ## Instalacion
 
 ```bash
@@ -28,6 +33,7 @@ vendor/bin/phpunit
 
 ```bash
 php examples/01-structure-and-architecture.php
+php examples/architecture-layered.php
 ```
 
 ## Documentacion Completa
