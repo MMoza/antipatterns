@@ -11,7 +11,7 @@ Arquitectura.
 |---|---|---|
 | Arquitectura de aplicaciones | `application/` | [Layered Architecture](application/layered/README.md) |
 | Arquitectura del dominio | `domain/` | |
-| Datos y persistencia | `data/` | |
+| Datos y persistencia | `data/` | [Repository Pattern](data/repository/README.md) |
 | Sistemas distribuidos | `distributed/` | |
 | Integracion y comunicacion | `integration/` | |
 
