@@ -34,6 +34,7 @@ vendor/bin/phpunit
 ```bash
 php examples/01-structure-and-architecture.php
 php examples/architecture-layered.php
+php examples/architecture-repository.php
 ```
 
 ## Documentacion Completa
