@@ -10,7 +10,7 @@ Arquitectura.
 | Familia | Carpeta | Patrones con ejemplo |
 |---|---|---|
 | Arquitectura de aplicaciones | `application/` | [Layered Architecture](application/layered/README.md) |
-| Arquitectura del dominio | `domain/` | |
+| Arquitectura del dominio | `domain/` | [Bounded Context](domain/boundedcontext/README.md) |
 | Datos y persistencia | `data/` | [Repository Pattern](data/repository/README.md) |
 | Sistemas distribuidos | `distributed/` | |
 | Integracion y comunicacion | `integration/` | |
