@@ -35,6 +35,7 @@ vendor/bin/phpunit
 php examples/01-structure-and-architecture.php
 php examples/architecture-layered.php
 php examples/architecture-repository.php
+php examples/architecture-bounded-context.php
 ```
 
 ## Documentacion Completa
